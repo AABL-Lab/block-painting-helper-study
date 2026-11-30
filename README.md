@@ -15,9 +15,11 @@ https://github.com/katallen405/springcontroller
 # Installation details:
 Clone both this package and SpringController to your workspace.
 
-To run the person_tracker node and rosbridge and the springcontroller visualization, you need a virtual environment (venv) created with --system-site-packages
-  python3 -m venv --system-site-packages ~/.springcontroller_venv
-  source ~/.springcontroller_venv/bin/activate
+To run the person_tracker node and rosbridge, you need a virtual environment (venv) created with --system-site-packages.
+It is separate from springcontroller's own ~/.springcontroller_venv (pinocchio/meshcat; see that repo's README),
+which the springcontroller nodes and visualization use.
+  python3 -m venv --system-site-packages ~/.bph_venv
+  source ~/.bph_venv/bin/activate
 
   Inside the venv, you need to 
   pip install ultralytics 
@@ -55,11 +57,11 @@ On your static computer:
    ssh -L 9090:localhost:9090 baymax@10.5.10.74 (check this IP)
 
 Everything else:
-   source ~/.springcontroller_venv/bin/activate
+   source ~/.bph_venv/bin/activate
    ros2 launch bph_statemachine demo.launch.py
 
 SM viewer:
-source ~/.springcontroller_venv/bin/activate
+source ~/.bph_venv/bin/activate
 ros2 run bph_statemachine sm_display 
 
 
